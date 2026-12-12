@@ -4,7 +4,7 @@ A quiet, forward-only Markdown editor built with Bun, TypeScript, and Electrobun
 
 The active line stays at the center of the window. Enter seals the entire line and starts a blank one. Earlier lines move upward with 80%, 60%, 40%, 20%, then 0% opacity. The fifth line is completely invisible; older text is never sent to the view. The active paragraph soft wraps at the editor margin without horizontal scrolling. Visual wraps do not add newlines to the file; only Enter seals a line. The caret stays vertically centered as the paragraph grows. Committed text keeps the same font, width, and soft wrapping in context. The context area shows its most recent five visual rows without scrollback; older overflow is hidden. Punctuation, Unicode, and Markdown syntax remain plain text.
 
-Backward deletion is disabled by default. The footer’s **Backspace: off/on** button or the **Enable/Disable backspace** palette command toggles it and remembers your choice. While off, Backspace (including word/line variants), Ctrl-u and Ctrl-w cannot delete backward. Forward deletion and macOS autocorrect remain available. You can revise the current line. You cannot move, scroll, undo, or delete into a sealed line. Multiline paste seals all completed lines. Opening a file preserves its content, adds a newline if necessary, shows its fading tail, and starts a blank line at the end.
+Writing is strictly forward only. Backward cursor motion, selection, deletion, cut, and undo/redo are disabled, including within the active paragraph. The Backspace toggle has been removed. Typing and paste append at the end; native autocorrect and IME composition remain available. Multiline paste seals all completed lines. Opening a file preserves its content, adds a newline if necessary, shows its fading tail, and starts a blank line at the end.
 
 ## Run
 
@@ -37,15 +37,6 @@ The development bundle appears in `build/dev-<platform>-<architecture>/`. On thi
 | C-x C-w | Save as |
 | C-x C-f | Open file |
 | C-x b | New document |
-| C-f / C-b | Forward / backward character |
-| M-f / M-b | Forward / backward word |
-| C-a / C-e | Start / end of current line |
-| C-d / Backspace | Delete forward / backward |
-| C-k / C-u / M-d | Kill to end / start / next word |
-| C-w | Kill selection or previous word |
-| C-y | Yank killed text |
-| C-/ / C-z / Cmd-z | Undo within current line |
-| C-Shift-z / Cmd-Shift-z | Redo within current line |
 | C-g | Cancel prefix / palette |
 | C-h | Keyboard guide |
 | Cmd-q (macOS) / Alt-F4 (Windows) | Quit |

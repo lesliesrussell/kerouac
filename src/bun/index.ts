@@ -93,7 +93,7 @@ new BrowserWindow({title:'kerouac',url:'views://main/index.html',frame:{x:120,y:
 if (process.platform === 'darwin') {
  ApplicationMenu.setApplicationMenu([
   {label:'kerouac',submenu:[{label:'Quit kerouac',action:'quit-kerouac',accelerator:'q'}]},
-  {label:'Edit',submenu:[{role:'cut'},{role:'copy'},{role:'paste'},{role:'selectAll'}]}
+  {label:'Edit',submenu:[{role:'paste'}]}
  ]);
  ApplicationMenu.on('application-menu-clicked', (event: unknown) => {
   if ((event as {data?: {action?: string}}).data?.action === 'quit-kerouac') {

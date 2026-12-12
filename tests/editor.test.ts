@@ -70,42 +70,44 @@ test('soft wrapping uses a multiline control without inserting file newlines',as
  expect(contextStyle.fontFamily).toBe(editorStyle.fontFamily);
 });
 
-test('backspace defaults off and blocks keyboard and native backward deletion',async()=>{
- type('Keep these words');await settle();
- const toggle=window.document.getElementById('backspace') as import('happy-dom').HTMLButtonElement;
- expect(toggle.textContent).toBe('Backspace: off');
+test('backward motion, deletion and undo cannot change the writing position',async()=>{
+ type('Only forward.');await settle();
+ editor.focus();editor.setSelectionRange(editor.value.length,editor.value.length);
  for(const options of [
-  {key:'Backspace'}, {key:'Backspace',altKey:true}, {key:'Backspace',metaKey:true},
-  {key:'u',ctrlKey:true}, {key:'w',ctrlKey:true}
+  {key:'b',ctrlKey:true},{key:'b',altKey:true},{key:'a',ctrlKey:true},
+  {key:'ArrowLeft'},{key:'ArrowLeft',metaKey:true},{key:'Home'},
+  {key:'ArrowUp'},{key:'PageUp'},{key:'ArrowLeft',shiftKey:true},
+  {key:'Backspace'},{key:'Delete'},{key:'u',ctrlKey:true},{key:'w',ctrlKey:true},
+  {key:'z',metaKey:true},{key:'z',ctrlKey:true},{key:'/',ctrlKey:true}
  ]){
   const event=new window.KeyboardEvent('keydown',{...options,bubbles:true,cancelable:true});
   editor.dispatchEvent(event);expect(event.defaultPrevented).toBe(true);
+  expect(editor.selectionStart).toBe(editor.value.length);
+  expect(editor.selectionEnd).toBe(editor.value.length);
  }
- for(const inputType of ['deleteContentBackward','deleteWordBackward','deleteSoftLineBackward','deleteHardLineBackward']){
+ expect(editor.value).toBe('Only forward.');
+ expect(window.document.getElementById('backspace')).toBeNull();
+});
+
+test('native edit actions are blocked while autocorrect remains available',async()=>{
+ for(const inputType of ['deleteContentBackward','deleteWordBackward','deleteContentForward','deleteByCut','historyUndo','historyRedo','insertTranspose']){
   const event=new window.InputEvent('beforeinput',{inputType,bubbles:true,cancelable:true});
   editor.dispatchEvent(event);expect(event.defaultPrevented).toBe(true);
  }
- expect(editor.value).toBe('Keep these words');
- const forward=new window.InputEvent('beforeinput',{inputType:'deleteContentForward',bubbles:true,cancelable:true});
- editor.dispatchEvent(forward);expect(forward.defaultPrevented).toBe(false);
  const correction=new window.InputEvent('beforeinput',{inputType:'insertReplacementText',bubbles:true,cancelable:true});
  editor.dispatchEvent(correction);expect(correction.defaultPrevented).toBe(false);
+ const cut=new window.ClipboardEvent('cut',{bubbles:true,cancelable:true});
+ editor.dispatchEvent(cut);expect(cut.defaultPrevented).toBe(true);
 });
 
-test('the toggle enables backward deletion and remembers the choice',async()=>{
- const toggle=window.document.getElementById('backspace') as import('happy-dom').HTMLButtonElement;
- toggle.click();
- expect(toggle.textContent).toBe('Backspace: on');
- expect(toggle.getAttribute('aria-pressed')).toBe('true');
- expect(window.localStorage.getItem('backspaceEnabled')).toBe('true');
- const key=new window.KeyboardEvent('keydown',{key:'Backspace',bubbles:true,cancelable:true});
- editor.dispatchEvent(key);expect(key.defaultPrevented).toBe(false);
- const deletion=new window.InputEvent('beforeinput',{inputType:'deleteContentBackward',bubbles:true,cancelable:true});
- editor.dispatchEvent(deletion);expect(deletion.defaultPrevented).toBe(false);
- editor.value=editor.value.slice(0,-1);
- editor.dispatchEvent(new window.InputEvent('input',{inputType:'deleteContentBackward',bubbles:true}));
- await settle();expect(doc.active).toBe('Keep these word');
- toggle.click();
- expect(toggle.textContent).toBe('Backspace: off');
- expect(window.localStorage.getItem('backspaceEnabled')).toBe('false');
+test('selection is returned to the end and paste appends without replacing text',async()=>{
+ type('Existing text.');await settle();
+ editor.setSelectionRange(0,8);
+ editor.dispatchEvent(new window.Event('select',{bubbles:true}));
+ expect(editor.selectionStart).toBe(editor.value.length);
+ expect(editor.selectionEnd).toBe(editor.value.length);
+ const clipboard=new window.DataTransfer();clipboard.setData('text/plain',' Appended.');
+ editor.dispatchEvent(new window.ClipboardEvent('paste',{clipboardData:clipboard,bubbles:true,cancelable:true}));
+ await settle();expect(editor.value).toBe('Existing text. Appended.');
+ expect(doc.active).toBe('Existing text. Appended.');
 });

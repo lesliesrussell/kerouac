@@ -51,7 +51,7 @@ Windows Authenticode signing needs a certificate-store or Azure Artifact Signing
 
 Change `version` in `package.json` before a release; Electrobun reads the same version automatically. Keep `dev.kerouac.editor` stable so installed app identity remains consistent.
 
-Before publishing, test fresh installation, launch, typing and autocorrect, wrapping before and after Enter, backward-delete toggle, save/open, quit/restart recovery, and reinstallation over the previous version. Verify on both Mac architectures and Windows. Local tests do not replace these platform checks.
+Before publishing, test fresh installation, launch, typing and autocorrect, wrapping before and after Enter, forward-only motion and deletion restrictions, save/open, quit/restart recovery, and reinstallation over the previous version. Verify on both Mac architectures and Windows. Local tests do not replace these platform checks.
 
 Checksums identify downloaded bytes; they do not replace code signing. `bun scripts/checksums.ts` writes a target-specific SHA-256 manifest after packaging.
 
