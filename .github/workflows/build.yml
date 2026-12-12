@@ -1,0 +1,25 @@
+name: Desktop builds
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.0
+      - run: bun install --frozen-lockfile
+      - run: bun run prepare:sdk
+      - run: bun run check
+      - run: bun test tests
+      - run: bun run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kerouac-${{ matrix.os }}
+          path: build/

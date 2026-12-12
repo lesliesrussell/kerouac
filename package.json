@@ -1,0 +1,23 @@
+{
+  "name": "kerouac",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "electrobun dev",
+    "build": "electrobun build",
+    "build:release": "electrobun build --env=stable",
+    "prepare:sdk": "electrobun prepare",
+    "test": "bun test tests",
+    "check": "tsc --noEmit",
+    "package": "bun run build:release && bun scripts/checksums.ts"
+  },
+  "dependencies": {
+    "electrobun": "2.0.8"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "happy-dom": "^21.0.4",
+    "typescript": "5.9.3"
+  }
+}
