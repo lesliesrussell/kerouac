@@ -1,6 +1,6 @@
 # App icon
 
-Edited using the built-in image generation tool. `kerouac.png` is the transparent source; `kerouac.iconset/` contains the macOS size variants. Windows builds use the PNG, which Hutch converts to ICO.
+Edited using the built-in image generation tool. `kerouac.png` is the transparent source; `kerouac.iconset/` contains the macOS size variants. Windows builds use `kerouac-windows.png`, the 256-pixel variant that Hutch converts to ICO.
 
 Final prompt:
 

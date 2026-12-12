@@ -19,7 +19,7 @@ export default {
    codesign: signMac,
    notarize: signMac
   },
-  win: { icon: 'assets/kerouac.png' }
+  win: { icon: 'assets/kerouac-windows.png' }
  },
  // Initial releases are downloaded manually. Enable updates once hosting is chosen.
  release: { updateAuthority: 'none', generatePatch: false },
